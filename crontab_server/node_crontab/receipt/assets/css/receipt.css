@@ -1,0 +1,103 @@
+p,
+figure {
+  margin-bottom: 0;
+}
+
+.logo img {
+  max-width: 150px;
+}
+.text-header p {
+  font-size: 20px;
+  font-weight: 900;
+}
+.text p {
+  font-size: 16px;
+}
+.text-address p {
+  font-size: 14px;
+}
+
+thead tr th,
+tbody tr td {
+  border-color: #767676;
+  font-size: 16px;
+}
+.table-bordered > :not(caption) > * > * {
+  border-width: 1px;
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border: 2px solid #333333;
+}
+.checked img {
+  max-width: 16px;
+}
+.grid-pay {
+  display: grid;
+  grid-template-columns: 75px 1fr;
+}
+.grid-check {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.grid-name {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid-name > div {
+  border-right: 1px solid #767676;
+}
+
+.grid-name > div:last-child {
+  border-right: 0;
+}
+.grid-note {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 4px;
+}
+
+@page {
+  size: a4;
+  margin: 0.5cm;
+}
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .text p,
+  .text-address,
+  thead tr th,
+  tbody tr td {
+    font-size: 11px;
+  }
+  .text-header p {
+    font-size: 14px;
+  }
+  .aa {
+    border: 1px solid #767676;
+  }
+  .qq {
+    width: 100px !important;
+  }
+  p,
+  figure {
+    margin-bottom: 0 !important;
+  }
+  .check {
+    width: 12px;
+    height: 12px;
+  }
+  .checked img {
+    max-width: 12px;
+  }
+  .ss {
+    page-break-after: always;
+  }
+}

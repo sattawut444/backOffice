@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./assets/css/receipt.css" />
+  </head>
+  <body>
+    <main class="container my-5" style="max-width: 1280px">
+      <div class="row">
+        <div class="col-12">
+          <!-- บริษัท เจแปน ออล พาส จำกัด -->
+          <section
+            class="d-flex align-items-center justify-content-between gap-3 mb-3 pb-3"
+            style="border-bottom: 1px solid #767676"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <figure class="logo">
+                <img
+                  src="https://api.japanallpass.com/imagesApi/img/JAP_Logo.png"
+                  alt=""
+                />
+              </figure>
+              <div class="text-header">
+                <p>บริษัท เจแปน ออล พาส จำกัด</p>
+                <p>JAPAN ALL PASS CO.,LTD.</p>
+              </div>
+            </div>
+
+            <div class="d-flex flex-column fw-bold text-end">
+              <p>ต้นฉบับใบเสร็จรับเงิน</p>
+              <p>ORIGINAL RECEIPT</p>
+            </div>
+          </section>
+          <!-- end บริษัท เจแปน ออล พาส จำกัด -->
+
+          <!-- ที่อยู่ -->
+          <section
+            class="d-flex justify-content-between gap-3 text mb-3 text-address"
+          >
+            <p>
+              625 อาคารทัศนียา ชั้น 5 ยูนิต ซี-1 ซอยรามคำแหง 39 ถนนประชาอุทิศ
+              แขวงวังทองหลาง เขตวังทองหลาง กรุงเทพฯ 10310 <br />
+              625 , 5rd FL.Unit C-1 Tasniya Building, Soi Ramkhamhaeng 39,
+              Pracha Uthit Road, Wangthonglang, Wangthonglang, Bangkok 10310
+              <br />
+              TEL.0-2514-7473 FAX : 0-2514-7400 E-Mail : info@japanallpass.com
+              http : //www.japanallpass.com
+            </p>
+
+            <div class="d-flex flex-column text-end">
+              <p>สำนักงานใหญ่ / HEAD OFFICE</p>
+              <p>เลขประจำตัวผู้เสียภาษี 0105549028904</p>
+            </div>
+          </section>
+          <!-- End ที่อยู่ -->
+
+          <!-- Received From -->
+          <section class="d-flex gap-3">
+            <div
+              class="p-3 rounded position-relative aa"
+              style="
+                border: 1px solid #767676;
+                flex-basis: 100%;
+                max-width: 100%;
+              "
+            >
+              <div class="mb-3 text">
+                <p>ได้รับจาก :</p>
+                <p>Received From</p>
+              </div>
+
+              <div class="text">
+                <p>{name}</p>
+                <p>
+                  {address}
+                </p>
+                <!-- <p>TAX ID :</p> -->
+              </div>
+
+              <!-- <div
+                class="position-absolute top-0 end-0 p-3 fw-bold border-top-0 border-end-0 text"
+                style="border: 1px solid #767676"
+              >
+                <p>รหัสลูกค้า/CODE</p>
+                <p>{userCode}</p>
+              </div> -->
+            </div>
+
+            <div
+              class="p-3 rounded position-relative text"
+              style="border: 1px solid #767676"
+            >
+              <p class="mb-2">
+                เลขที่ / No : <span class="fw-bold" style="font-weight: bold;">{no_jp}</span>
+              </p>
+              <p class="mb-2">
+                วันที่ / Date : <span class="fw-bold">{date}</span>
+              </p>
+              <!-- <p class="mb-2">
+                เลขที่อ้างถึง / Reference Invoice No. :
+                <span class="fw-bold"> INV6603210149</span>
+              </p> -->
+            </div>
+          </section>
+          <!-- End Received From -->
+
+          <!-- ใบสั่งขาย -->
+          <section class="mt-3 ">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th class="align-middle text-center">
+                    ใบสั่งขายเลขที่/Sale Order No.
+                  </th>
+                  <th class="align-middle text-center">
+                    <!-- เลขที่ใบสั่งซื้อ/P/O No. -->
+                     Channel / Website
+                  </th>
+                  <th class="align-middle text-center">พนักงานขาย/Salesman</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td class="align-middle text-center">{invoiceNo}</td>
+                  <!-- <td class="align-middle text-center">www.japanallpass.com</td> -->
+                  <td class="align-middle text-center">www.japanallpass.com</td>
+                  <td class="align-middle text-center">
+                    <!-- คุณสุภาพร ร่วมวงศ์พิทักษ์ -->
+                     ช่องทาง Online
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <!-- End ใบสั่งขาย -->
+
+          <!--  รหัสสินค้า/บริการ -->
+          {ss}
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th class="align-middle text-center">
+                    ใบสั่งขาย <br />
+                    Item
+                  </th>
+                  <th class="align-middle text-center">
+                    รหัสสินค้า/บริการ <br />
+                    Code/Service
+                  </th>
+                  <th class="align-middle text-center">
+                    รายการ <br />
+                    Description
+                  </th>
+                  <th class="align-middle text-center">
+                    จำนวน <br />
+                    Unit
+                  </th>
+                  <th class="align-middle text-center">
+                    ราคา/หน่วย <br />
+                    Unit Price
+                  </th>
+                  <th class="align-middle text-center">
+                    ส่วนลด% <br />
+                    Disc.%
+                  </th>
+                  <th class="align-middle text-center">
+                    จำนวนเงิน <br />
+                    Amount
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {product_list}
+                <tr>
+                  <td colspan="4" class="align-middle text-center">
+                    {priceText}
+                  </td>
+                  <td colspan="2" class="align-middle text-center">
+                    หักเงินมัดจำ <br />
+                    Less-Deposit
+                  </td>
+                  <td></td>
+                </tr>
+
+                <tr>
+                  <td colspan="4" class="align-middle">หมายเหตุ :</td>
+                  <td colspan="2" class="align-middle text-center">
+                    <p>ส่วนลดจ่าย</p>
+                    <p>Cash Discount</p>
+                  </td>
+                  <td
+                    class="align-middle text-center fw-bold"
+                    style="font-size: 12px"
+                  >
+                    0.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <!-- End  รหัสสินค้า/บริการ -->
+
+          <!-- ชำระโดย -->
+          <section class="mt-3 ">
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                  <tr>
+                    <td rowspan="3" class="border-right">
+                      <section class="d-flex gap-2 p-1">
+                        <div class="text flex-shrink-0">
+                          <p>ชำระโดย</p>
+                          <p>Payment</p>
+                        </div>
+  
+                        <div>
+                          <div class="grid-check gap-2">
+                            <div class="d-flex align-items-baseline gap-2 text">
+                              <div class="checked">
+                                <img src="assets/images/check.png" alt="" />
+                              </div>
+                              <div>
+                                <div
+                                  class="d-flex align-items-center justify-content-between"
+                                >
+                                  <p>เงินสด</p>
+                                  <p>บาท</p>
+                                </div>
+                                <div>
+                                  <p>Cash.........................Baht</p>
+                                </div>
+                              </div>
+                            </div>
+  
+                            <div class="d-flex align-items-baseline gap-2 text">
+                                {div_cc}                            
+                                <article>
+                                <p>บัตรเครดิต</p>
+                                <p>Credit Card.............................</p>
+                              </article>
+                            </div>
+  
+                            <div class="d-flex align-items-baseline gap-2 text">
+                              {div_qr}  
+                                <article>
+                                <div
+                                  class="d-flex align-items-center justify-content-between"
+                                >
+                                  <p>เงินโอน</p>
+                                  <p>บาท</p>
+                                </div>
+                                <div>
+                                  <p>Transfer...........................Baht</p>
+                                </div>
+                              </article>
+                            </div>
+                          </div>
+  
+                          <div class="grid-check gap-2 text">
+                            <section class="d-flex align-items-baseline gap-2">
+                              <div class="check flex-shrink-0"></div>
+                              <div>
+                                <div
+                                  class="d-flex align-items-center justify-content-between"
+                                >
+                                  <p>เช็คธนาคาร</p>
+                                </div>
+                                <div>
+                                  <p>Bank..............................</p>
+                                </div>
+                              </div>
+                            </section>
+  
+                            <section>
+                              <div
+                                class="d-flex align-items-center justify-content-between"
+                              >
+                                <p>สาขา</p>
+                              </div>
+                              <div>
+                                <p>Branch..............................</p>
+                              </div>
+                            </section>
+  
+                            <section>
+                              <div
+                                class="d-flex align-items-center justify-content-between"
+                              >
+                                <p>เช็คเลขที</p>
+                              </div>
+                              <div>
+                                <p>Cheque No..............................</p>
+                              </div>
+                            </section>
+  
+                            <section>
+                              <div
+                                class="d-flex align-items-center justify-content-between"
+                              >
+                                <p>ภาษี ณ ทีจ่าย</p>
+                              </div>
+                              <div>
+                                <p>WHT Amount..............................</p>
+                              </div>
+                            </section>
+  
+                            <section>
+                              <div
+                                class="d-flex align-items-center justify-content-between"
+                              >
+                                <p>จำนวนเงิน</p>
+                                <p>บาท</p>
+                              </div>
+                              <div>
+                                <p>Amount..............................Baht</p>
+                              </div>
+                            </section>
+  
+                            <section>
+                              <div
+                                class="d-flex align-items-center justify-content-between"
+                              >
+                                <p>ลงวันที่</p>
+                              </div>
+                              <div>
+                                <p>Date..............................</p>
+                              </div>
+                            </section>
+                          </div>
+                        </div>
+                      </section>
+                    </td>
+                    <td class="align-middle text-center">จำนวนเงินก่อนภาษี<br>Net Before VAT</td>
+                    <td class="align-middle text-center">{price}</td>
+                </tr>
+                <tr>
+                    <td class="align-middle text-center">ภาษีมูลค่าเพิ่ม/VAT</td>
+                    <td class="align-middle text-center">{vat_price}</td>
+                </tr>
+                <tr>
+                    <td class="align-middle text-center">ยอดเงินรวมทั้งสิ้น/Total</td>
+                    <td class="align-middle text-center">{sum_price}</td>
+                </tr>
+                 
+              </tbody>
+            </table>
+          </section>
+          <!-- End ชำระโดย -->
+
+          <!-- ลายเซ็น -->
+          <section
+            class="grid-name mt-3 rounded"
+            style="border: 1px solid #767676"
+          >
+            <div class="text-center p-2 text">
+              <p class="pb-2" style="border-bottom: 1px solid #767676">
+                อุทัยวรรณ ไชยมี
+              </p>
+              <p class="pt-2">ผู้จัดการ/Manager</p>
+            </div>
+
+            <div class="text-center p-2 text">
+              <p class="pb-2" style="border-bottom: 1px solid #767676">
+                สุภาพร ร่วมวงศ์พิทักษ์
+              </p>
+              <p class="pt-2">ผู้รับเงิน/Collector</p>
+            </div>
+
+            <div class="text-center p-2 text">
+              <p
+                class="pb-2 text-white"
+                style="border-bottom: 1px solid #767676"
+              >
+                ซ่อนไว้อย่าลบ
+              </p>
+              <p class="pt-2">ลูกค้า/Customer</p>
+            </div>
+
+            <div class="text-center p-2 text">
+              <p class="pb-2" style="border-bottom: 1px solid #767676">
+                {date2}
+              </p>
+              <p class="pt-2">วันที่/Date</p>
+            </div>
+          </section>
+          <!-- End ลายเซ็น -->
+
+          <section class="mt-3 grid-note">
+            <p style="font-size: 11px">หมายเหตุ :</p>
+            <div style="font-size: 11px">
+              <p>
+                1. การชำระเงินโดยเช็ค โปรดสั่งจ่ายด้วยเช็คขีดคร่อม Account Payee
+                Only ในนาม
+                <span class="fw-bold">"บริษัท เจแปน ออล พาส จำกัด"</span>
+                เท่านั้น และขีดฆ่า <span class="fw-bold">"หรือผู้ถือด้วย"</span>
+              </p>
+              <p>
+                2.
+                ใบเสร็จรับเงินฉบับนี้จะสมบูรณ์ต่อเมื่อมีลายเซ็นผู้ที่ได้รับมอบอำนาจ
+                และบริษัทฯ ได้เรียกเก็บเงินตามเช็คเรียบร้อยแล้ว
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

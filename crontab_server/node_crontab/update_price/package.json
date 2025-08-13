@@ -1,0 +1,16 @@
+{
+  "name": "update_price",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "moment-timezone": "^0.5.45",
+    "mysql2": "^3.11.3"
+  }
+}
