@@ -302,6 +302,7 @@ class TripPlannerController extends Controller
             $insert->maxPrice = $request->maxPrice;
             $insert->detail = $request->detail;
             $insert->type = $request->category;
+            $insert->no_train_passing = $request->no_train_passing;
             $insert->save();
 
             // Handle tags
@@ -420,6 +421,7 @@ if ($products || $travelProducts) {
             $update->maxPrice = $request->maxPrice;
             $update->detail = $request->detail;
             $update->type = $request->category;
+            $update->no_train_passing = $request->no_train_passing;
 
             // Handle 1280x480 image upload
             if ($request->hasFile('tourism_trips_image_1280')) {

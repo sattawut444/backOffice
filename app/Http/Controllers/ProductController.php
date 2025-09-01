@@ -505,6 +505,12 @@ class ProductController extends Controller
         if ($source == "customize") {
             $product = $product->where('source', 'like', '%' . $source . '%');
         }
+        if ($source == "hotel_hokuto") {
+            $product = $product->where('source', 'like', '%' . $source . '%');
+        }
+        if ($source == "attraction") {
+            $product = $product->where('source', 'like', '%' . $source . '%');
+        }
 
         $countproduct = $product->count();
 
@@ -601,24 +607,24 @@ class ProductController extends Controller
 
         try {
             // ส่งคำขอ HTTP เพื่อสร้าง slug
-            // $response = Http::post('https://api.japanallpass.com/api/products/get_slug', [
-            //     'product_name' => $request->product_name
-            // ]);
+            $response = Http::post('https://api.japanallpass.com/api/products/get_slug', [
+                'product_name' => $request->product_name
+            ]);
 
-            // $slug = null;
+            $slug = null;
 
-            // // ตรวจสอบการตอบกลับจาก API
-            // if ($response->successful()) {
-            //     $responseData = $response->json();
-            //     if (isset($responseData['product_params'])) {
-            //         $slug = $responseData['product_params'];
-            //     } else {
-            //         return response()->json(['message' => 'Slug key not found in API response'], 500);
-            //     }
-            // } else {
-            //     return response()->json(['message' => 'Failed to generate slug', 'error' => $response->body()], 500);
-            // }
-            // $userId = auth()->id();
+            // ตรวจสอบการตอบกลับจาก API
+            if ($response->successful()) {
+                $responseData = $response->json();
+                if (isset($responseData['product_params'])) {
+                    $slug = $responseData['product_params'];
+                } else {
+                    return response()->json(['message' => 'Slug key not found in API response'], 500);
+                }
+            } else {
+                return response()->json(['message' => 'Failed to generate slug', 'error' => $response->body()], 500);
+            }
+            $userId = auth()->id();
 
 
             $product_name = $request->product_name;
@@ -668,7 +674,7 @@ class ProductController extends Controller
 
             $update_products = Products::find($products_id);
             $update_products->product_name = $product_name;
-            // $update_products->product_params = $slug;
+            $update_products->product_params = $slug;
             $update_products->product_type_id = $product_type_id;
             $update_products->type_form_linktivity = $type_form;
             $update_products->promotion_start_date = $promotion_start_date;
@@ -700,7 +706,7 @@ class ProductController extends Controller
             if (!empty($selectArray) && !empty($json_data)) {
                 $update_products->json_select = json_encode($selectArray);
             }
-            // $update_products->user_id_update = $userId;
+            $update_products->user_id_update = $userId;
             $update_products->save();
 
             // Update tags
@@ -3141,6 +3147,7 @@ class ProductController extends Controller
             $product_return_policy_name = $request->product_return_policy_name;
             $product_return_name = $request->product_return_name;
             $product_return_policy_name = $request->product_return_policy_name;
+            $promotion_type = $request->promotion_type;
             $coverimg = $request->file('coverimg');
 
             $desciptionimg = $request->file('desciptionimg');
@@ -3184,6 +3191,7 @@ class ProductController extends Controller
             $product->contact_name = $contact_name;
             $product->product_return_name = $product_return_name;
             $product->product_return_policy_name = $product_return_policy_name;
+            $product->promotion_type = $promotion_type;
 
             $product->desciption_name_title = $request->input('desciption_name_title');
             $product->highlight_name_title = $request->input('highlight_name_title');
@@ -3238,6 +3246,7 @@ class ProductController extends Controller
                 $plan->initial_price = $json_data[$key]['normal'];
                 $plan->price = $json_data[$key]['promo'];
                 $plan->flash_sale_price = $json_data[$key]['flashsale'];
+                $plan->promotion_type = $json_data[$key]['promotion_type'];
                 $plan->save();
 
                 $code_products_plans = $GlobalModel->get_code_products_plans($code_products);

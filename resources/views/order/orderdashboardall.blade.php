@@ -83,6 +83,7 @@ $GlobalModel = new \App\Models\GlobalModel();
                                         <option value="airalo" {{ request('partner_name') === "airalo" ? 'selected' : '' }}>airalo</option>
                                         <option value="jtr" {{ request('partner_name') === "jtr" ? 'selected' : '' }}>jtr</option>
                                         <option value="hotel_hokuto" {{ request('partner_name') === "hotel_hokuto" ? 'selected' : '' }}>hotel hokuto</option>
+                                        <option value="attraction" {{ request('partner_name') === "attraction" ? 'selected' : '' }}>attraction</option>
                                     </select>
                                 </div>
                             </div>
@@ -91,7 +92,8 @@ $GlobalModel = new \App\Models\GlobalModel();
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <div class="col-auto d-flex align-items-center"><br>
                             <button type="button" class="btn btn-success me-3" onclick="exportExcel()">Export Excel</button>
-                            <button type="button" class="btn btn-secondary" onclick="submitDownloadPDF()">Download Receipt</button>
+                            <button type="button" class="btn btn-secondary me-3" onclick="submitDownloadPDF()">Download Receipt</button>
+                            <button type="button" class="btn btn-warning" onclick="SendMailInstallment()">Send Mail (ใบเสร็จมัดจำ)</button>
                         </div>
                     </div>
                     <div class="table-responsive add-project">
@@ -118,9 +120,11 @@ $GlobalModel = new \App\Models\GlobalModel();
                                     <th>วิธีชำระ</th>
                                     <th>ใบเสร็จ</th>
                                     <th>ใบเสร็จ VAT</th>
+                                    <th>ใบเสร็จ ชำระเงินส่วนที่เหลือ</th>
                                     <th>ใบสั่งซื้อ</th>
                                     <th>Tracking Number</th>
                                     <th>สถานะ</th>
+                                    <th>รูปแบบการชำระเงิน</th>
                                     <th>สถานะการส่งเมล</th>
                                     <th>สถานะการส่งเมล Limon/Custom</th>
                                     <th>แก้ไขข้อมูล</th>
@@ -173,6 +177,7 @@ $GlobalModel = new \App\Models\GlobalModel();
                                     @php
                                     $url = Str::replaceFirst('fileall/', '', $item->url_receipt_no_vat);
                                     $urlVat = Str::replaceFirst('fileall/', '', $item->url_receipt_vat);
+                                    $urlInstallment = Str::replaceFirst('fileall/', '', $item->url_receipt_Installment_vat);
                                     @endphp
 
                                     <td style="text-align: center; vertical-align: middle;">
@@ -186,6 +191,15 @@ $GlobalModel = new \App\Models\GlobalModel();
                                     <td style="text-align: center; vertical-align: middle;">
                                         @if ($urlVat)
                                         <a href="{{ config('app.file_api_url') }}/fileApi/{{ $urlVat }}"
+                                            target="_blank">Link</a>
+                                        @else
+                                        -
+                                        @endif
+                                    </td>
+
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        @if ($urlInstallment)
+                                        <a href="{{ config('app.file_api_url') }}/fileApi/{{ $urlInstallment }}"
                                             target="_blank">Link</a>
                                         @else
                                         -
@@ -211,14 +225,27 @@ $GlobalModel = new \App\Models\GlobalModel();
                                         $item->status_mail,
                                         $item->status_voucher,
                                         $item->count_voucher_sendmail,
-                                        ) !!}</td>
-                                    @if ($item->status_mail === 1)
-                                    <td><span class="text-success fw-bold">ส่งเมลสำเร็จ</span></td>
-                                    @elseif($item->status_mail === 0 && $item->status === 4)
-                                    <td><span class="text-warning fw-bold">กำลังส่งเมล</span></td>
-                                    @else
-                                    <td><span class="text-danger fw-bold">ยังไม่ได้ส่งเมล</span></td>
-                                    @endif
+                                        ) !!}
+                                    </td>
+
+                                    <td>
+                                        @if ($item->Installment_payment === 1)
+                                            <span class="text-success fw-bold">ชำระแบบมัดจำ</span>
+                                        @else
+                                            <span class="text-success fw-bold">ชำระแบบเต็มจำนวน</span>
+                                        @endif
+                                    </td>
+
+                                    <td>
+                                        @if ($item->status_mail === 1)
+                                            <span class="text-success fw-bold">ส่งเมลสำเร็จ</span>
+                                        @elseif($item->status_mail === 0 && $item->status === 4)
+                                            <span class="text-warning fw-bold">กำลังส่งเมล</span>
+                                        @else
+                                            <span class="text-danger fw-bold">ยังไม่ได้ส่งเมล</span>
+                                        @endif
+                                    </td>
+                                    
 
                                     @if($item->has_customize_ticket)
                                         @if($item->status_mail_custom >= 1)
@@ -430,6 +457,51 @@ $GlobalModel = new \App\Models\GlobalModel();
                 console.error('Error:', error);
                 alert('มีข้อผิดพลาดในการดาวน์โหลดไฟล์');
             });
+    }
+</script>
+<script>
+    function SendMailInstallment() {
+        const selectedCheckboxes = document.querySelectorAll('.itemCheckbox:checked');
+        if (selectedCheckboxes.length === 0) {
+            alert('กรุณาเลือกอย่างน้อยหนึ่งรายการเพื่อส่งเมล');
+            return;
+        }
+        const selectedValues = [];
+        selectedCheckboxes.forEach((checkbox) => {
+            selectedValues.push(checkbox.value);
+        });
+        const NOOXS_API = "{{ env('NOOXS_API') }}";
+        for(const i of selectedValues){
+        Swal.fire({
+        title: 'ยืนยันการส่งเมล?',
+        text: "คุณต้องการส่งเมลพร้อมใบเสร็จงวดที่สองใช่หรือไม่?",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'ใช่',
+        cancelButtonText: 'ไม่',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: `${NOOXS_API}/api/order/sendmail_installment`,
+                    type: 'POST',
+                    data: {
+                        body: i // ส่ง array ของ order_id ที่เลือกไปใน request
+                    },
+                    success: function(response) {
+                        console.log('success:',response);
+                        // แสดงผลลัพธ์หลังจากส่งอีเมลสำเร็จ
+                        Swal.fire('คุณได้ส่งอีเมลพร้อมใบเสร็จเรียบร้อยแล้ว', 'success').then(() => {
+                            location.reload();
+                        });
+                    },
+                    error: function() {
+                        console.log('error: ',response);
+                        Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถส่งเมลได้', 'error');
+                    }
+                });
+            }
+        });
+    }
     }
 </script>
 <script>

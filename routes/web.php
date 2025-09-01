@@ -797,6 +797,14 @@ Route::prefix('hotel_hokuto')->group(function () {
     Route::post("post_hotel_hakuto_edit", [HotelHokutoController::class, 'post_hotel_hakuto_edit'])->name('post_hotel_hakuto_edit');
     Route::post('update_hotel_hokuto', [HotelHokutoController::class, 'update_hotel_hokuto'])->name('update_hotel_hokuto');
     Route::delete('delete_hotel_hokuto/{id}', [HotelHokutoController::class, 'delete_hotel_hokuto'])->name('delete_hotel_hokuto');
+
+    Route::get("attraction_dashboard", [HotelHokutoController::class, 'attraction_dashboard'])->name('attraction_dashboard');
+    Route::get("attraction_add", [HotelHokutoController::class, 'attraction_add'])->name('attraction_add');
+    Route::get("attraction_edit/{id}", [HotelHokutoController::class, 'attraction_edit'])->name('attraction_edit');
+    Route::post("post_attraction_add", [HotelHokutoController::class, 'post_attraction_add'])->name('post_attraction_add');
+    Route::post("post_attraction_edit/{id}", [HotelHokutoController::class, 'post_attraction_edit'])->name('post_attraction_edit');
+    Route::delete('attraction_delete/{id}', [HotelHokutoController::class, 'attraction_delete'])->name('attraction_delete');
+    Route::get("attraction_list/{id}", [HotelHokutoController::class, 'attraction_list'])->name('attraction_list');
 });
 
 // Image deletion routes

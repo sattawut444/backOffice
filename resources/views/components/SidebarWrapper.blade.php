@@ -72,6 +72,7 @@
                         <li><a href="{{ route('dashboardAiralo') }}">Airalo</a></li>
                         <li><a href="{{ route('dashboardVacay') }}">Vacay</a></li>
                         <li><a href="{{ route('hotel_hokuto_dashboard') }}">Hotel Hakuto</a></li>
+                        <li><a href="{{ route('attraction_dashboard') }}">Product Attraction </a></li>
                         <li><a href="{{ route('dashboardproducts') }}">Product</a></li>
                         <li><a href="{{ route('main_product_type_dashboard') }}">Product Type</a></li>
                         <!-- <li><a href="{{ route('products_group_price_dashboard') }}">Group Product Package Price
@@ -286,7 +287,6 @@
                         </svg><span>hotel_hokuto</span></a>
                     <ul class="sidebar-submenu">
                         <li><a href="{{ route('order_hotels') }}">hotels</a></li>
-                        <li><a href="{{ route('order_hotels') }}">museum</a></li>
                     </ul>
                 </li>
                 <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title"

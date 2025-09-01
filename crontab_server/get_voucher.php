@@ -991,7 +991,8 @@ class OrderProcessor
                         ]
                     ]
                 ]
-            ]
+            ],
+            "destination_email" => $order['email']
         ];
 
         echo "data : " . json_encode($data) . '<br>';
@@ -2342,12 +2343,14 @@ class OrderProcessor
 			hp.room_code,
 			hp.category,
 			hp.name,
+			hp.type,
 			hp.email,
 			hp.phone_number,
 			ot.check_In,
 			ot.check_out,
 			ot.number_guests,
-			ot.price
+			ot.price,
+            hp.price as price_hotel
 		  FROM order_traveler ot
 		  JOIN products_plans pp ON ot.products_plans_id = pp.products_plans_id
 		  JOIN hotel_plans hp ON pp.hotels_plans_id = hp.id
@@ -2355,30 +2358,39 @@ class OrderProcessor
 		";
 		$query = $this->conn->query($sql);
 		$data = $query->fetch(PDO::FETCH_ASSOC);
+        $id_type = $data['type'];
+        $sqlType = "
+		  SELECT
+            name
+		  FROM hotel_type 
+		  WHERE id = $id_type
+		";
+        $query2 = $this->conn->query($sqlType);
+		$typeName = $query2->fetch(PDO::FETCH_ASSOC);
 		if($order['status']>1){
 			$payment = 1;
 		}else{
 			$payment = 0;
 		};
 		$customer_name = $traveler['firstname'].' '.$traveler['lastname'];
-		$add = $this->conn->prepare("INSERT INTO hote_order (order_id,hotel_plans_id,number_order,hotel_id,room_code,customer_name,category,room_name,email,phone_number,check_in,check_out,guests,price,payment,created_at) VALUES (?,?,?,?,? ,?,?,?,?,? ,?,?,?,?,? NOW())");
-            $add->execute([
-                $order['order_id'],
-                $traveler['hotel_plans_id'],
-                $order['number_order'],
-                $order['hotel_id'],
-                $data['room_code'],
-                $customer_name,
-                $data['category'],
-                $data['name'],
-				$order['email'],
-				$data['phone_number'],
-				$traveler['check_In'],
-				$traveler['check_out'],
-				$traveler['number_guests'],
-				$traveler['price'],
-				$payment
-            ]);
+		$add = $this->conn->prepare("INSERT INTO hote_order (order_id, hotel_plans_id, number_order, hotel_id, room_code, customer_name, category, room_name, email, phone_number, check_in, check_out, guests, price, payment, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
+        $add->execute([
+            $order['order_id'],
+            $traveler['hotel_plans_id'],
+            $order['number_order'],
+            $traveler['hotel_id'],
+            $data['room_code'],
+            $customer_name,
+            $data['category'],
+            $typeName,
+            $order['email'],
+            $order['phone_number'],
+            $traveler['check_In'],
+            $traveler['check_out'],
+            $traveler['number_guests'],
+            $data['price_hotel'],
+            $payment
+        ]);
         $update = $this->conn->prepare("UPDATE `order` SET status = ?, updated_at = NOW() WHERE order_id = ?");
         $update->execute([4, $order['order_id']]);
     }

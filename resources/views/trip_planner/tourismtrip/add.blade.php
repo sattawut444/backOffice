@@ -218,6 +218,15 @@
                                 </div>
                                 </div>
                             </div>
+                              <!-- ไม่มีรถไฟผ่าน -->
+                              <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="no_train_passing">
+                                    <label class="form-check-label" for="no_train_passing">
+                                        ไม่มีรถไฟผ่าน
+                                    </label>
+                                </div>
+                            </div>
                             <!-- Tags -->
                             <div class="col-md-12">
                                 <label class="form-label" for="tags">Tags</label>
@@ -314,6 +323,8 @@
             var tourism_trips_image_1280 = document.getElementById('tourism_trips_image_1280').files;
             var tourism_trips_image_450 = document.getElementById('tourism_trips_image_450').files;
             var tags = Array.from(tagify.value).map(tag => tag.value);
+            var no_train_passing = document.getElementById('no_train_passing').checked ? 1 : 0;
+
 
             // Get selected values from Select2 dropdowns
             var selectedProducts = $('#products\\[\\]').val() || [];
@@ -358,6 +369,7 @@
             formData.append('minPrice', minPrice);
             formData.append('maxPrice', maxPrice);
             formData.append('category', category);
+            formData.append('no_train_passing', no_train_passing);
             formData.append('tags', JSON.stringify(tags));
             formData.append('products', JSON.stringify(selectedProducts));
             formData.append('travel_products', JSON.stringify(selectedTravelProducts));

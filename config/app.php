@@ -19,7 +19,8 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     'file_api_url' => env('FILE_API_URL', 'https://api.japanallpass.com'),
-
+    'base_path' => env('BASE_PATH', '/home/vhost/nooxs/api/fileall/'),
+    'file_api' => env('FILE_API', 'fileApi'),
 
     /*
     |--------------------------------------------------------------------------

@@ -113,7 +113,13 @@ $GlobalModel = new \App\Models\GlobalModel();
                                     <a class="btn btn-light d-flex align-items-center justify-content-center" style="min-height: 37.6px;" href="{{ route('dashboardproducts',['source' => "vacay"]) }}">VACAY</a>
                                 </div>
                                 <div>
-                                    <a class="btn btn-light d-flex align-items-center justify-content-center" style="min-height: 37.6px;" href="{{ route('dashboardproducts',['source' => "customize"]) }}">CUSTOM/LIMON</a>
+                                    <a class="btn btn-light d-flex align-items-center justify-content-center" style="min-height: 37.6px;" href="{{ route('dashboardproducts',['source' => "customize"]) }}">CUSTOM</a>
+                                </div>
+                                <div>
+                                    <a class="btn btn-light d-flex align-items-center justify-content-center" style="min-height: 37.6px;" href="{{ route('dashboardproducts',['source' => "hotel_hokuto"]) }}">Hokuto</a>
+                                </div>
+                                <div>
+                                    <a class="btn btn-light d-flex align-items-center justify-content-center" style="min-height: 37.6px;" href="{{ route('dashboardproducts',['source' => "attraction"]) }}">Attraction</a>
                                 </div>
                             </div>
                             <!-- Right-side controls -->

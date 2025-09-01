@@ -143,6 +143,7 @@ class GlobalModel extends Model
         if ($latestProductCode) {
             $codeFromDb = $latestProductCode->code_products;
 
+
             // ใช้ regex เพื่อแยกส่วนข้อความและตัวเลข
             if (preg_match("/($code)(\d+)/", $codeFromDb, $matches)) {
                 $textPart = $matches[1];  // 'JPLNT'
@@ -157,6 +158,8 @@ class GlobalModel extends Model
                 return $newCodeProducts;
             }
         } else {
+
+
             $newCodeProducts = $code . "0001";
             return $newCodeProducts;
         }
@@ -394,14 +397,17 @@ class GlobalModel extends Model
     public function get_url_voucher($url)
     {
         if ($url != null) {
-            $full_path = $url;
-            $base_path = '/home/vhost/nooxs/api/fileall/';
+            $base_path = env('BASE_PATH', '/home/vhost/nooxs/api/fileall/');
 
-            // ตัดคำที่ต้องการออกจากเส้นทางเต็ม
-            $result = str_replace($base_path, '', $full_path);
+            $result = str_replace($base_path, '', $url);
 
-            // สร้าง URL ใหม่
-            $result = "https://api.japanallpass.com/fileApi/" . $result;
+            if (substr($result, 0, 1) === '/') {
+                $result = env('FILE_API_URL', 'https://api.japanallpass.com') . "/" . env('FILE_API' , 'fileApi')  . $result;
+            } else {
+                $result = env('FILE_API_URL', 'https://api.japanallpass.com') . "/". env('FILE_API' , 'fileApi') . "/" . $result;
+            }
+
+
             return $result;
         } else {
             return "-";
@@ -428,7 +434,7 @@ class GlobalModel extends Model
         return 'ไม่พบข้อมูล';
     }
 
-    public function get_status_text($id, $status_mail, $status_voucher, $count_voucher_sendmail)
+    public function get_status_text($id, $status_mail, $status_voucher, $count_voucher_sendmail )
     {
         switch ($id) {
             case 0:
@@ -436,7 +442,7 @@ class GlobalModel extends Model
             case 1:
                 return '<span class="text-blue-500 fw-bold">ชำระสินค้าเเล้ว</span>'; // "Paid"
             case 2:
-                return '<span class="text-success fw-bold">ยืนยันคำสั่งซื้อ</span>'; // "Order confirmed"
+                return '<span class="text-success fw-bold">ยืนยันคำสั่งซื้อ</span>'; // "Order confirmed (Installment)"
             case 3:
                 return '<span class="text-success fw-bold">ซื้อสินค้าสำเร็จ</span>'; // "Purchase completed"
             case 4:
@@ -929,12 +935,23 @@ class GlobalModel extends Model
 
         return 'ไม่พบข้อมูล';
     }
+    public function get_name_users_hotel($id)
+    {
+        $users_hotel = UsersHotel::find($id);
+
+        // ตรวจสอบว่าพบข้อมูลหรือไม่ก่อนคืนค่า
+        if ($users_hotel) {
+            return $users_hotel->name; // รวมค่าเป็น string
+        }
+
+        return 'ไม่พบข้อมูล';
+    }
 
     public function get_payment_hotel($id)
     {
         switch ($id) {
             case 0:
-                return '<span class="text-success fw-bold">ชำระสินค้าเเล้ว</span>'; // "Not yet paid"
+                return '<span class="text-success fw-bold">ชำระสินค้าเต็ม</span>'; // "Not yet paid"
             case 1:
                 return '<span class="text-blue-500 fw-bold">ผ่อนชำระสินค้า</span>'; // "Paid"
             default:

@@ -57,6 +57,7 @@
                                         <th>ไฟล์ตั๋ว2</th>
                                         <th>Link ตั๋ว1 JTR (กรณีที่ไฟล์ตั๋วเปิดไม่ได้)</th>
                                         <th>Link ตั๋ว2 JTR (กรณีที่ไฟล์ตั๋วเปิดไม่ได้)</th>
+                                        <th>สถานะการชำระเงิน</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -192,6 +193,13 @@
                                             @else
                                                 <td>-</td>
                                             @endif
+                                            <td>
+                                                @if($item->Installment_payment > 0)
+                                                    <span class="text-primary fw-bold">ชำระเงินแบบมัดจำ</span>
+                                                @else
+                                                    <span class="text-success fw-bold">ชำระเงินเต็มจำนวน</span>
+                                                @endif
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>

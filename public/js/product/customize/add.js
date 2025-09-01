@@ -68,6 +68,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 // กำหนดชื่อ (name) สำหรับ input แต่ละอัน
                 const namePrefix = `combination_${index}`;
 
+                // ช่องกรอกประเภทโปรโมชั่น
+                const promotionTypeContainer = document.createElement("div");
+                promotionTypeContainer.classList.add("d-flex", "flex-column", "align-items-start");
+
+                const promotionTypeLabel = document.createElement("label");
+                promotionTypeLabel.textContent = "ประเภทโปรโมชั่น:";
+
+                const promotionTypeSelect = document.createElement("select");;
+                promotionTypeSelect.classList.add("form-control");
+                promotionTypeSelect.placeholder = "ประเภทโปรโมชั่น";
+                promotionTypeSelect.value = "none";
+                promotionTypeSelect.disabled = document.getElementById('promotion_type').value === "buy1get1" ? true : false;
+                promotionTypeSelect.name = `${namePrefix}_promotion_type`;
+
+                const promotionTypeOption1 = document.createElement("option");
+                promotionTypeOption1.value = "none"
+                promotionTypeOption1.textContent = "ไม่มีโปรโมชั่น"
+                 const promotionTypeOption2 = document.createElement("option");
+                promotionTypeOption2.value = "buy1get1"
+                promotionTypeOption2.textContent = "ซื้อ 1 แถม 1"
+
+                promotionTypeContainer.appendChild(promotionTypeLabel);
+                promotionTypeContainer.appendChild(promotionTypeSelect);
+                promotionTypeSelect.appendChild(promotionTypeOption1);
+                promotionTypeSelect.appendChild(promotionTypeOption2);
+
                 // ช่องกรอกราคาปกติ (เยน)
                 const regularPriceContainer = document.createElement("div");
                 regularPriceContainer.classList.add("d-flex", "flex-column", "align-items-start");
@@ -177,11 +203,26 @@ document.addEventListener("DOMContentLoaded", () => {
                     planArray[index].flashsale = parseFloat(flashsalePriceInput.value) || 0;
                 });
 
+                document.getElementById('promotion_type').addEventListener('change', function(event) {
+                    const promotionTypeSelects = document.querySelectorAll('#probabilityListContainer select');
+                    promotionTypeSelects.forEach(function(select) {
+                        select.value = event.target.value === "buy1get1" ? 'none':select.value; 
+                        select.disabled = event.target.value === "buy1get1"? true : false;
+                    });
+                    if(event.target.value === "buy1get1"){
+                        planArray[index].promotion_type = "none"
+                    }
+                });
+                promotionTypeSelect.addEventListener("change", () => {
+                    planArray[index].promotion_type = promotionTypeSelect.value || "none"; // Default to "none" if no value selected
+                });
+
                 // เพิ่ม container ลงใน priceContainer
                 priceContainer.appendChild(regularPriceContainer);
                 priceContainer.appendChild(normalPriceContainer);
                 priceContainer.appendChild(promoPriceContainer);
                 priceContainer.appendChild(flashsalePriceContainer);
+                priceContainer.appendChild(promotionTypeContainer);
 
                 listItem.appendChild(priceContainer);
                 list.appendChild(listItem);
@@ -194,7 +235,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     combinationObject[attributeName] = value;
 
                 });
-
                 // เพิ่มราคาปกติ, ราคาปก และราคาพิเศษลงใน Object
                 // combinationObject.yen = parseFloat(regularPriceInput.value) || 0;
                 // combinationObject.normal = parseFloat(normalPriceInput.value) || 0;
@@ -206,6 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     normal: parseFloat(normalPriceInput.value) || 0, // Normal price
                     promo: parseFloat(promoPriceInput.value) || 0, // Promotional price
                     flashsale: parseFloat(flashsalePriceInput.value) || 0, // Flashsale price
+                    promotion_type: promotionTypeSelect.value || "none", // Promotion Type Selection
                 });
             });
 

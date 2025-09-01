@@ -192,7 +192,6 @@ class OrderController extends Controller
         $send_mail_log = OrderSendMailCountLogV2::where('number_order', $order->number_order)->first();
         $send_mail_count = $send_mail_log ? $send_mail_log->count : 0;
 
-
         $order_traveler =  $order_traveler->paginate(10);
 
         return view('order.order_dashboard_traveler_all', compact('id', 'order', 'order_traveler', 'send_mail_count'));
@@ -210,7 +209,6 @@ class OrderController extends Controller
         $partner_name = $request->input('partner_name');
         $order = Order::query();
         $order_traveler =  OrderTraveler::query();
-
         $products = Products::query();
         if (!is_null($partner_name) && $partner_name !== '') {
             $products = $products->where('source', $partner_name);
@@ -232,7 +230,7 @@ class OrderController extends Controller
 
 
         if(!is_null($partner_name) && $partner_name !== "" ){
-            $order = $order->whereIn('order_id', $valid_order_ids);
+            $order = $order->whereIn('order.order_id', $valid_order_ids);
             // whereIn('order_id', $valid_order_ids)->groupBy('order_id')
         }
         if (!is_null($search) && $search !== '') {
@@ -287,7 +285,7 @@ class OrderController extends Controller
                        ->select('order.*')
                        ->distinct();
         }
-
+        
         $order = $order->orderBy('order.order_id', 'desc')->paginate(10);
 
         foreach ($order as $o) {
@@ -298,7 +296,6 @@ class OrderController extends Controller
             
             $o->has_customize_ticket = $hasCustomize;
         }
-
         return view('order.orderdashboardall', compact('order', 'search', 'search_Eticket', 'search_Voucher'));
     }
 

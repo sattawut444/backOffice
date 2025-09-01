@@ -235,6 +235,18 @@
                                     </div>
                                 </div>
 
+                                <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="promotion_type">
+                                        <h5><b>ประเภทโปรโมชั่น:</b></h5>
+                                    </label>
+                                    <select class="form-control" id="promotion_type">
+                                        <option value="none">ไม่มีโปรโมชั่น</option>
+                                        <option value="buy1get1">ซื้อ 1 แถม 1</option>
+                                    </select>
+                                </div>
+                                </div>
+
                                 <!-- ปุ่มเพิ่ม Attribute -->
                                 <div class="text-end mb-3">
                                     <button type="button" class="btn btn-success" id="addAttribute">
@@ -614,7 +626,6 @@
 
         document.getElementById('addProductBtn').addEventListener('click', function(event) {
             event.preventDefault(); // Prevent default form submission
-
             const form = document.getElementById('productForm');
 
             // Check form validity
@@ -686,6 +697,7 @@
             var promotion_start_time = document.getElementById('promotion_start_time').value;
             var promotion_end_date = document.getElementById('promotion_end_date').value;
             var promotion_end_time = document.getElementById('promotion_end_time').value;
+            var promotion_type = document.getElementById('promotion_type').value;
             const selectArrayJson = JSON.stringify(selectArray);
             
             
@@ -731,6 +743,7 @@
             formData.append('contact_text', contact_text);
             formData.append('product_return_name', product_return_name);
             formData.append('product_return_policy_name', product_return_policy_name);
+            formData.append('promotion_type', promotion_type);
 
             formData.append('desciption_name_title', document.getElementById('desciption_name_title').value);
             formData.append('highlight_name_title', document.getElementById('highlight_name_title').value);
@@ -839,7 +852,6 @@
         document.addEventListener('DOMContentLoaded', function() {
             // Select all inputs with the class 'price-input'
             const priceInputs = document.querySelectorAll('.price-input');
-
             // Add event listener to each input
             priceInputs.forEach(function(input) {
                 input.addEventListener('input', function(e) {

@@ -87,6 +87,7 @@ async function sendMailRequest(connection, order_id) {
         const [rows1] = await connection.execute("SELECT * FROM `order` WHERE order_id = ?", [order_id]);
         const [rows2] = await connection.execute("SELECT * FROM `order_traveler` JOIN products ON products.products_id = `order_traveler`.products_id WHERE order_id = ? AND products.source != ?", [order_id, "customize"]);
         const [rows3] = await connection.execute("SELECT * FROM `order_product` WHERE order_id = ?", [order_id]);
+
         if (rows1.length === 0) {
             throw new Error("Order not found");
         }
@@ -230,11 +231,6 @@ async function sendMailRequest(connection, order_id) {
                         detail = Detail
                     }
 
-
-
-
-                    
-
                     for (const data of dataSIM) {
                         if(data) {
 
@@ -284,48 +280,117 @@ async function sendMailRequest(connection, order_id) {
                             SELECT
                                 ho.*,
                                 h.name AS hotel_name,
-                                h.email AS hotel_mail
+                                h.email AS hotel_mail,
+                                o.Installment_payment
                             FROM hote_order ho
-                            JOIN hotel h ON ho.hotel_id = h.id
+                            JOIN hotel h ON ho.hotel_id = h.id 
+                            JOIN \`order\` o ON ho.order_id = o.order_id
                             WHERE ho.number_order = ?
                         `;
                     // const [rows] = await pool.query(sql, number_order);
                     const [rows] = await connection.execute(sql, [number_order])
-                    for(const item of rows){
-                      const checkInDate = new Date(item.check_in);
-                      const check_in = checkInDate.toISOString().split('T')[0];
-                      const checkOutDate = new Date(item.check_out);
-                      const check_out = checkOutDate.toISOString().split('T')[0];
-                      const createdDate = new Date(item.created_at);
-                      const created_at = createdDate.toISOString().split('T')[0];
-                      productHtml.push(`
-                        <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
-                          หมายเลขอ้างอิงการจอง : <span style="font-weight: normal;">${number_order}</span>
-                        </p>
-                        <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
-                          ${item.category} name: ${item.hotel_name}
-                        </p>
-                        <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
-                          หมายเลขห้อง ${item.room_code}
-                        </p>
-                        <p style="font-size: 16px; margin-bottom: 4px">
-                          จองโดย : <span style="font-size: 16px; margin-bottom: 4px">${item.customer_name}</span>
-                        </p>
-                        <p style="font-size: 16px; margin-bottom: 4px">
-                          วันที่ Check in : <span style="font-size: 16px; margin-bottom: 4px">${check_in}</span>
-                        </p>
-                        <p style="font-size: 16px; margin-bottom: 4px">
-                          วันที่ Check out : <span style="font-size: 16px; margin-bottom: 4px">${check_out}</span>
-                        </p>
-                        <p style="font-size: 16px; margin-bottom: 4px">
-                          จองวันที่ : <span style="font-size: 16px; margin-bottom: 4px">${created_at} </span>
-                        </p><br>
-                        <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">สถานะการจอง : การจองสำเร็จ</p>
-                        <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">ผู้เข้าพักจำนวน : ${item.guests} คน</p>
-                        <br>
-                      `)
+                    let sql2 = `
+                            SELECT
+                                order_traveler_id
+                            FROM order_traveler
+                            WHERE order_id = ?
+                        `;
+                    const [rows2] = await connection.execute(sql2, [rows[0].order_id])
+                    let price = rows2.length * 1000
+                    if(rows[0].Installment_payment === 0){
+                        for(const item of rows){
+                            const checkInDate = new Date(item.check_in);
+                            // const check_in = checkInDate.toISOString().split('T')[0];
+                            const check_in = checkInDate.toLocaleDateString("th-TH");
+                            const checkOutDate = new Date(item.check_out);
+                            // const check_out = checkOutDate.toISOString().split('T')[0];
+                            const check_out = checkOutDate.toLocaleDateString("th-TH");
+                            const createdDate = new Date(item.created_at);
+                            const created_at = createdDate.toISOString().split('T')[0];
+                            productHtml.push(`
+                              <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
+                              ขอขอบพระคุณที่ทำการชำระเงินกับทางเราเรียบร้อยแล้ว
+                              </p>
+                              <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
+                                ${item.category} name: ${item.hotel_name}
+                              </p>
+                              <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
+                                หมายเลขห้อง ${item.room_code}
+                              </p>
+                              <p style="font-size: 16px; margin-bottom: 4px">
+                                จองโดย : <span style="font-size: 16px; margin-bottom: 4px">${item.customer_name}</span>
+                              </p>
+                              <p style="font-size: 16px; margin-bottom: 4px">
+                                วันที่ Check in : <span style="font-size: 16px; margin-bottom: 4px">${check_in}</span>
+                              </p>
+                              <p style="font-size: 16px; margin-bottom: 4px">
+                                วันที่ Check out : <span style="font-size: 16px; margin-bottom: 4px">${check_out}</span>
+                              </p>
+                              <p style="font-size: 16px; margin-bottom: 4px">
+                                จองวันที่ : <span style="font-size: 16px; margin-bottom: 4px">${created_at} </span>
+                              </p><br>
+                              <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">สถานะการจอง : การจองสำเร็จ</p>
+                              <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">ผู้เข้าพักจำนวน : ${item.guests} คน</p>
+                              <br>
+                            `)
+                        }
+                    }else{
+                        productHtml.push(`
+                            <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
+                                ขอขอบคุณ ${rows[0].customer_name} ได้ทำการชำระเงินส่วนหนึ่งของคำสั่งซื้อหมายเลข ${number_order} : <span style="font-weight: normal;">${number_order}</span>
+                            </p>
+                            <p style="font-size: 16px; margin-bottom: 4px">
+                                โดยท่านได้ชำระไปแล้ว  : <span style="font-size: 16px; margin-bottom: 4px">${price}</span> ของยอดรวมทั้งหมด
+                            </p>
+                            <p style="font-size: 16px; margin-bottom: 4px">
+                                เพื่อให้การดำเนินการสั่งซื้อของท่านเสร็จสมบูรณ์ ระบบจะส่งอีเมลฉบับถัดไปเพื่อขอให้ท่านทำการชำระเงินส่วนที่เหลืออีกครั้ง
+                            </p>
+                        `)
                     }
-                } else{ // ข้อมูลที่เป็น ตั๋ว------------------------------------------
+                } else if(rows4[0].source == 'attraction'){
+                    const number_order = invoiceNo
+                        let sql = `
+                            SELECT
+                                *
+                            FROM \`order\`
+                            WHERE number_order = ?
+                        `;
+                    // const [rows] = await pool.query(sql, number_order);
+                    const [rows] = await connection.execute(sql, [number_order])
+                    let sql2 = `
+                            SELECT
+                                order_traveler_id
+                            FROM order_traveler
+                            WHERE order_id = ?
+                        `;
+                    const [rows2] = await connection.execute(sql2, [rows[0].order_id])
+                    if(rows[0].Installment_payment === 0){
+                        for(const item of rows2){
+                            let sql3 = `
+                                SELECT
+                                    a.attraction_name
+                                FROM order_attraction_list oal
+                                JOIN attraction a ON oal.attraction_id = a.attraction_id
+                                WHERE oal.order_traveler_id = ?
+                            `;
+                            const [rows3] = await connection.execute(sql3, [item.order_traveler_id]);
+                            const createdDate = new Date(rows[0].created_at);
+                            const created_at = createdDate.toISOString().split('T')[0];
+                            productHtml.push(`
+                              <p style="font-weight: bold; font-size: 16px; margin-bottom: 4px">
+                               ${rows3[0].attraction_name}
+                              </p>
+                              <p style="font-size: 16px; margin-bottom: 4px">
+                                จองโดย : <span style="font-size: 16px; margin-bottom: 4px">${rows[0].firstname} ${rows[0].lastname}</span>
+                              </p>
+                              <p style="font-size: 16px; margin-bottom: 4px">
+                                จองวันที่ : <span style="font-size: 16px; margin-bottom: 4px">${created_at} </span>
+                              </p><br>
+                              <br>
+                            `)
+                        }
+                    }
+                }else{ // ข้อมูลที่เป็น ตั๋ว------------------------------------------
                     productHtml.push(`
                     <p style="font-size: 16px; margin-bottom: 16px;">
                       <span style="color: #ff0000; font-weight: bold;">JAPAN ALL PASS</span> ${title}
@@ -358,12 +423,12 @@ async function sendMailRequest(connection, order_id) {
             // สินค้าที่ส่งภายหลัง(Limon | Custom)
             const products_sent_later = await connection.execute(`
                 SELECT DISTINCT(products.product_name)
-                FROM order_traveler 
+                FROM order_traveler
                 JOIN \`order\` ON order_traveler.order_id = \`order\`.order_id
                 JOIN products ON order_traveler.products_id = products.products_id
                 WHERE \`order\`.number_order = ? AND products.source = 'customize'
               `, [invoiceNo]);
-          
+
               let products_sent_later_html = '';
               if(products_sent_later[0].length > 0) {
                 products_sent_later_html = `
@@ -371,7 +436,7 @@ async function sendMailRequest(connection, order_id) {
                    <ul style="list-style-type: circle; padding-left: 20px; margin: 0;">
                       ${products_sent_later[0].map(item => `<li>${item.product_name}</li>`).join('')}
                    </ul>
-                `;  
+                `;
               } else {
                 products_sent_later_html = ``;
               }
@@ -454,9 +519,11 @@ async function main() {
 
     try {
         const [rows] = await connection.execute('SELECT * FROM `order` WHERE `status` = 4 AND `status_mail` = 0');
+        // const [rows] = await connection.execute('SELECT * FROM `order` WHERE `order_id` = 1360');
         for (const row of rows) {
             try {
                 const mailResponse = await sendMailRequest(connection, row.order_id);
+                // console.log('mailResponse',mailResponse)
                 await sendMessageNotification(row.order_id);
                 console.log(`Mail sent for order ID ${row.order_id}:`, mailResponse.message);
             } catch (error) {

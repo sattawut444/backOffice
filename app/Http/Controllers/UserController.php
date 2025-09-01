@@ -17,6 +17,7 @@ use App\Models\RatePoint;
 use App\Models\RecordPoint;
 use App\Models\Withdrawals;
 use App\Models\Hotel;
+use App\Models\HotelType;
 use App\Models\HotelUser;
 use App\Models\HotelUserType;
 use Auth;
@@ -24,9 +25,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
-
-use Log;
+// use Log;
 
 class UserController extends Controller
 {
@@ -785,16 +786,17 @@ class UserController extends Controller
     {
         try {
             $validatedData = $request->validate([
-                'username' => 'required|unique:users,username',
-                'email' => 'required|unique:users,email',
+                'username' => 'required|unique:users_hotel,username',
 
             ], [
                 'username.unique' => 'username นี้มีอยู่ในระบบเเล้ว',
-                'email.unique' => 'email นี้มีอยู่ในระบบเเล้ว',
             ]);
+            $role = intval($request->role);
+            $type_name = HotelUserType::where('id', $role)->first();
             $hotelname = $request->hotelname;
             $hotel = Hotel::create([
-                'name'=> $hotelname
+                'name'=> $hotelname,
+                'category'=> $type_name->name,
             ]);
             $order_traveler = Hotel::where('name', $hotelname)->first();
             $password = $request->password;
